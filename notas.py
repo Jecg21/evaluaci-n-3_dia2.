@@ -57,7 +57,28 @@ def esta_aprobado(nota: float) -> bool:
     """
     return nota >= MIN_APROBACION
 
+def reporte(notas: list) -> dict:
+    """Genera un reporte estadístico completo procesando una lista de notas.
 
+    Reutiliza internamente las funciones calcular_promedio y clasificar_nota.
+
+    Args:
+        notas (list): Lista de números flotantes con las notas.
+
+    Returns:
+        dict: Diccionario estructurado con el promedio, la clasificación,
+              el número de aprobados y el número de reprobados.
+    """
+    promedio = calcular_promedio(notas)
+    aprobados = sum(1 for n in notas if esta_aprobado(n))
+    reprobados = len(notas) - aprobados
+
+    return {
+        "promedio": round(promedio, 2),
+        "clasificacion": clasificar_nota(promedio),
+        "aprobados": aprobados,
+        "reprobados": reprobados,
+    }
 if __name__ == "__main__":
     print(f"--- {APP_NAME} v{VERSION} ---")
 
